@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh sách sản phẩm công nghệ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">🛍️</span>
+        <div>
+          <h1 class="site-title">Cửa Hàng Công Nghệ</h1>
+          <p class="site-subtitle">Khám phá sản phẩm chính hãng — Bấm vào sản phẩm để xem chi tiết</p>
+        </div>
+      </div>
+
+      <search class="search-wrapper" aria-label="Tìm kiếm sản phẩm">
+        <label for="search-input" class="visually-hidden">Tìm kiếm theo tên sản phẩm</label>
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Tìm theo tên sản phẩm (VD: iPhone, MacBook, AirPods, Logitech...)"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="100"
+            aria-describedby="search-status"
+          >
+          <button
+            type="button"
+            id="clear-btn"
+            class="clear-btn"
+            aria-label="Xóa từ khóa tìm kiếm"
+            hidden
+          >
+            ✕
+          </button>
+        </div>
+      </search>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div class="toolbar">
+      <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <section aria-label="Danh sách sản phẩm">
+      <ul id="product-grid" class="product-grid"></ul>
+    </section>
+
+    <section
+      id="empty-state"
+      class="empty-state"
+      role="alert"
+      aria-live="assertive"
+      hidden
+    >
+      <div class="empty-icon" aria-hidden="true">🔍</div>
+      <h2 class="empty-title">Không tìm thấy sản phẩm nào</h2>
+      <p class="empty-message">
+        Rất tiếc, không có sản phẩm nào khớp với từ khóa
+        <strong id="empty-query" class="empty-query"></strong>.
+      </p>
+      <p class="empty-hint">Vui lòng kiểm tra lại chính tả hoặc thử với từ khóa ngắn gọn hơn.</p>
+      <button type="button" id="reset-search-btn" class="reset-btn">
+        Xem tất cả sản phẩm
+      </button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Trang danh sách sản phẩm — Xây dựng bằng HTML5, CSS Grid/Flexbox và JavaScript thuần.</p>
+    </div>
+  </footer>
+
+  <!-- Modal xem chi tiết sản phẩm trực tiếp trên trang -->
+  <dialog id="product-modal" class="product-modal" aria-labelledby="modal-title">
+    <div class="modal-surface">
+      <button type="button" id="modal-close-icon" class="modal-close-icon" aria-label="Đóng chi tiết sản phẩm">
+        ✕
+      </button>
+
+      <div class="modal-layout">
+        <div class="modal-media">
+          <span id="modal-category" class="product-category"></span>
+          <span id="modal-discount" class="product-discount" hidden></span>
+          <img
+            id="modal-image"
+            class="modal-image"
+            width="360"
+            height="360"
+            decoding="async"
+            referrerpolicy="no-referrer"
+            alt=""
+          >
+        </div>
+
+        <div class="modal-info">
+          <h2 id="modal-title" class="modal-title"></h2>
+
+          <div class="modal-meta">
+            <span id="modal-rating" class="product-rating"></span>
+            <span id="modal-savings" class="modal-savings" hidden></span>
+          </div>
+
+          <div class="modal-pricing">
+            <span id="modal-price" class="modal-price"></span>
+            <del id="modal-old-price" class="modal-old-price" hidden></del>
+          </div>
+
+          <div class="modal-section">
+            <h3 class="modal-section-title">Thông tin nổi bật</h3>
+            <ul id="modal-specs" class="modal-specs"></ul>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" id="modal-close-btn" class="modal-close-btn">
+              Đóng
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Template chuẩn giúp clone DOM an toàn, không dùng innerHTML -->
+  <template id="product-card-template">
+    <li class="product-card">
+      <button type="button" class="product-card-trigger">
+        <div class="product-visual">
+          <span class="product-category"></span>
+          <span class="product-discount" hidden></span>
+          <img
+            class="product-image"
+            width="300"
+            height="300"
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+            alt=""
+          >
+        </div>
+        <div class="product-body">
+          <h2 class="product-name"></h2>
+          <p class="product-desc"></p>
+          <div class="product-pricing">
+            <span class="product-price"></span>
+            <del class="product-old-price" hidden></del>
+          </div>
+          <div class="product-footer">
+            <span class="product-rating"></span>
+            <span class="product-cta">Xem sản phẩm →</span>
+          </div>
+        </div>
+      </button>
+    </li>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
